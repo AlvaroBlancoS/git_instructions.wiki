@@ -12,14 +12,14 @@ a. Retroceder el último commit pero mantener los cambios
 ``` Bash
 git reset --soft HEAD~1
 ```
-* Mantiene los cambios en tu área de staging.
-* Útil si quieres corregir el commit y volver a hacer commit.
+* _HEAD~1_ retrocede 1 commit
+* Los cambios se mantienen como cambios pendientes (staged) para volver a hacer commit si quieres
 
 b. Retroceder el último commit y descartar cambios
 ``` Bash
 git reset --hard HEAD~1
 ```
-* Borra el commit y elimina los cambios de la carpeta de trabajo.
+* El commit se borra y los cambios desaparecen de tu carpeta de trabajo
 * ⚠️ Precaución: los cambios se pierden definitivamente (usa git reflog si quieres recuperarlos).
 
 c. Retroceder varios commits
@@ -27,6 +27,7 @@ c. Retroceder varios commits
 git reset --hard HEAD~3
 ```
 * Retrocede 3 commits y descarta los cambios correspondientes.
+* _HEAD~N_ retrocede N commits
 
 ## 2️⃣ Después de hacer push
 
@@ -37,19 +38,25 @@ a) Forma segura: Revertir commit
 git revert <commit_id>
 ```
 * Crea un nuevo commit que deshace los cambios del commit indicado.
-* Mantiene el historial remoto limpio.
+* Ideal cuando otros ya han descargado tu repositorio.
+* No altera el historial remoto.
 Ejemplo:
 ``` Bash
 git revert a1b2c3d4
 ```
+*  Esto genera un nuevo commit que cancela los cambios de **a1b2c3d4**
+
 b) Forma peligrosa: **Reset + Force Push**
+Si realmente quieres borrar el commit del remoto (no recomendado si otros trabajan en el repositorio):
+
 ``` Bash
 git reset --hard HEAD~1
 ```
 ``` Bash
 git push origin main --force
 ```
-* Borra el commit del remoto y reemplaza el historial.
+* _--force_ reemplaza el historial remoto con tu historial local.
+* Puede causar problemas si otros ya descargaron esos commits.
 * ⚠️ **Solo usar si eres el único trabajando en la rama o tienes acuerdo con tu equipo.**
 
 ## 3️⃣ Ver historial de commits
@@ -57,12 +64,14 @@ Antes de retroceder, siempre es recomendable revisar el historial:
 ``` Bash
 git log --oneline
 ```
-Ejemplo
-``` Plain text
+Ejemplo de salida
+``` Bash
 a1b2c3d4 Añadido README
 e5f6g7h8 Arreglado bug
 i9j0k1l2 Primer commit
 ```
+* Copia el **commit_id** que quieras revertir si vas a usar **git revert**
+
 ## 4️⃣ Resumen rápido de comandos
 # Resumen rápido de comandos para retroceder commits en Git
 
