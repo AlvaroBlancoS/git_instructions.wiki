@@ -28,7 +28,6 @@ Changes not staged for commit:
 * Esto significa que el archivo ha cambiado, pero todavía no está en staging.
 3. Añades el archivo al staging:
 ``` Bash
-Changes not staged for commit:
 git add README.md
 ```
 4. Verifica nuevamente:
