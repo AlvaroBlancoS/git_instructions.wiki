@@ -1,0 +1,104 @@
+## Introducción
+En Git, retroceder un commit significa deshacer uno o varios commits realizados. La forma de hacerlo depende de si ya has subido los cambios al repositorio remoto (push) o no.
+Existen varias herramientas principales:
+
+* **git reset** → modifica el historial local
+* **git revert** → crea un commit que deshace los cambios
+* **git log** → ver historial de commits
+
+## 1️⃣ Antes de hacer push
+Si no has hecho push, puedes modificar el historial local sin afectar a otros.
+a. Retroceder el último commit pero mantener los cambios 
+``` Bash
+git reset --soft HEAD~1
+```
+* Mantiene los cambios en tu área de staging.
+* Útil si quieres corregir el commit y volver a hacer commit.
+
+b. Retroceder el último commit y descartar cambios
+``` Bash
+git reset --hard HEAD~1
+```
+* Borra el commit y elimina los cambios de la carpeta de trabajo.
+* ⚠️ Precaución: los cambios se pierden definitivamente (usa git reflog si quieres recuperarlos).
+
+c. Retroceder varios commits
+``` Bash
+git reset --hard HEAD~3
+```
+* Retrocede 3 commits y descarta los cambios correspondientes.
+
+## 2️⃣ Después de hacer push
+
+Si ya hiciste push, el commit está en el repositorio remoto. No se recomienda borrarlo directamente si otros trabajan en la rama.
+
+a) Forma segura: Revertir commit
+``` Bash
+git revert <commit_id>
+```
+* Crea un nuevo commit que deshace los cambios del commit indicado.
+* Mantiene el historial remoto limpio.
+Ejemplo:
+``` Bash
+git revert a1b2c3d4
+```
+b) Forma peligrosa: **Reset + Force Push**
+``` Bash
+git reset --hard HEAD~1
+```
+``` Bash
+git push origin main --force
+```
+* Borra el commit del remoto y reemplaza el historial.
+* ⚠️ **Solo usar si eres el único trabajando en la rama o tienes acuerdo con tu equipo.**
+
+## 3️⃣ Ver historial de commits
+Antes de retroceder, siempre es recomendable revisar el historial:
+``` Bash
+git log --oneline
+```
+Ejemplo
+``` Plain text
+a1b2c3d4 Añadido README
+e5f6g7h8 Arreglado bug
+i9j0k1l2 Primer commit
+```
+## 4️⃣ Resumen rápido de comandos
+# Resumen rápido de comandos para retroceder commits en Git
+
+| Situación                        | Comando recomendado                                      | Efecto                                   |
+|---------------------------------|---------------------------------------------------------|-----------------------------------------|
+| Antes de push, mantener cambios | `git reset --soft HEAD~1`                               | Borra commit, deja cambios staged       |
+| Antes de push, descartar cambios| `git reset --hard HEAD~1`                               | Borra commit y cambios                   |
+| Después de push, seguro          | `git revert <commit_id>`                                | Crea commit que deshace el anterior     |
+| Después de push, forzar          | `git reset --hard HEAD~1 && git push --force`           | Borra commit remoto (peligroso)         |
+
+## Notas
+
+- ⚠️ `--hard` elimina los cambios de la carpeta de trabajo, asegúrate de no perder trabajo importante.  
+- `git revert` es la opción más segura cuando ya se ha hecho push a un remoto.  
+- Para ver los commits antes de revertir o resetear, utiliza:  
+
+## 5️⃣ Diagrama de flujo
+``` Plain text
+           ┌───────────────────────────┐
+           │  ¿Has hecho push?        │
+           └─────────────┬────────────┘
+                         │
+          ┌──────────────┴──────────────┐
+          │                             │
+        NO push                        SÍ push
+          │                             │
+ ┌────────┴─────────┐         ┌─────────┴─────────┐
+ │ Último commit    │         │ Quieres eliminar  │
+ │ mantener cambios │         │ historial remoto? │
+ └────────┬─────────┘         └─────────┬─────────┘
+          │                             │
+  git reset --soft HEAD~1          ┌─────┴─────┐
+          │                        │           │
+  Mantiene cambios staged      NO revert     SÍ force push
+          │                        │           │
+  Listo para nuevo commit   git revert <id>   git reset --hard HEAD~1
+                                        │           git push --force
+                               Crea commit que cancela anterior
+```
