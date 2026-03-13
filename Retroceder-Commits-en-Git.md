@@ -72,6 +72,8 @@ i9j0k1l2 Primer commit
 ```
 * Copia el **commit_id** que quieras revertir si vas a usar **git revert**
 
+Os dejo [opciones útiles](https://github.com/AlvaroBlancoS/git_instructions/wiki/Gu%C3%ADa-de-%60git-log%60-%E2%80%90%E2%80%90-Opciones-%C3%BAtiles) de git log.
+
 ## 4️⃣ Resumen rápido de comandos
 # Resumen rápido de comandos para retroceder commits en Git
 
