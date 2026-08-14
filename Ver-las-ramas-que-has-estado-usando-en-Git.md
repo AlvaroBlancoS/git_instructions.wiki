@@ -77,3 +77,9 @@ q
 ```
 
 sirve para salir del visor y volver a la terminal.
+
+# --list
+Si aparece una lista larga que no sabes dónde encontrar, la solución es usar --list. Por ejemplo:
+``` bash
+git branch --list '*global*'
+```
