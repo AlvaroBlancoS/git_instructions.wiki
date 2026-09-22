@@ -71,3 +71,32 @@ Si quieres hacer un stash solo de los archivos que están en staging y dejar otr
 ```Bash
 git stash push -m "Mensaje" --staged
 ```
+
+Para ver el resultado:
+```Bash
+git stash list
+```
+
+Hay dos maneras de recuperar.
+1- Si solo tiene un stash que ha sido almacenado temporalmente, el siguiente comando es:
+```Bash
+git stash pop
+```
+
+2- Ahora vamos a imaginar que tiene dos de stash
+```Bash
+stash@{0}: On mi-rama: cambios-angular
+stash@{1}: On mi-rama: ejemplo
+```
+y solo quieres recuperar stash@{1}:
+```Bash
+git stash pop stash@{1}
+```
+
+Una vez recuperado, elimina de la lista de stash si se aplica correctamente
+
+Sin embargo, si un día queremos recuperar la lista pero NO eliminarlo. El comando es:
+```Bash
+git stash apply stash@{1}
+```
+
